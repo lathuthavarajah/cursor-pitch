@@ -1,0 +1,13 @@
+{
+  "id": "lru-cache",
+  "language": "go",
+  "prompt": "Implement an LRU cache: NewLRU(capacity int) *LRU with methods Get(key string) (int, bool) and Put(key string, value int). Get and Put must both be O(1) and must mark the entry as most-recently-used. Put evicts the least-recently-used entry when over capacity.",
+  "constraints": [
+    "Do NOT import container/list — implement the doubly-linked list by hand",
+    "No goto statements or labeled control flow",
+    "O(1) Get and Put; no slice scans",
+    "Single file, package main"
+  ],
+  "max_rounds": 4,
+  "test_file": "package main\n\nimport \"testing\"\n\nfunc TestLRU(t *testing.T) {\n\tc := NewLRU(2)\n\tc.Put(\"a\", 1)\n\tc.Put(\"b\", 2)\n\tif v, ok := c.Get(\"a\"); !ok || v != 1 {\n\t\tt.Fatalf(\"Get(a) = %d, %v\", v, ok)\n\t}\n\tc.Put(\"c\", 3)\n\tif _, ok := c.Get(\"b\"); ok {\n\t\tt.Fatal(\"b should have been evicted (a was more recently used)\")\n\t}\n\tif v, ok := c.Get(\"c\"); !ok || v != 3 {\n\t\tt.Fatalf(\"Get(c) = %d, %v\", v, ok)\n\t}\n\tc.Put(\"a\", 10)\n\tif v, _ := c.Get(\"a\"); v != 10 {\n\t\tt.Fatalf(\"Put must update existing key; got %d\", v)\n\t}\n\tif _, ok := c.Get(\"c\"); !ok {\n\t\tt.Fatal(\"updating existing key must not evict\")\n\t}\n}\n"
+}

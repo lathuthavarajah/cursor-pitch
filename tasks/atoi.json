@@ -1,0 +1,12 @@
+{
+  "id": "atoi-custom",
+  "language": "go",
+  "prompt": "Implement ParseInt(s string) (int, error) that parses a signed decimal integer. It must handle leading +/-, reject empty strings and non-digit characters with an 'invalid syntax' error, and detect overflow of the native int type with a 'value out of range' error (MinInt must parse correctly).",
+  "constraints": [
+    "Do NOT use strconv, fmt scanning, or any standard-library parsing — this must be a custom low-level implementation",
+    "No goto statements or labeled control flow",
+    "Single file, package main, exported ParseInt"
+  ],
+  "max_rounds": 4,
+  "test_file": "package main\n\nimport \"testing\"\n\nfunc TestParseInt(t *testing.T) {\n\tcases := []struct {\n\t\tin   string\n\t\twant int\n\t\tok   bool\n\t}{\n\t\t{\"0\", 0, true},\n\t\t{\"42\", 42, true},\n\t\t{\"-42\", -42, true},\n\t\t{\"+7\", 7, true},\n\t\t{\"\", 0, false},\n\t\t{\"+\", 0, false},\n\t\t{\"-\", 0, false},\n\t\t{\"12a\", 0, false},\n\t\t{\"9223372036854775807\", 9223372036854775807, true},\n\t\t{\"-9223372036854775808\", -9223372036854775808, true},\n\t\t{\"9223372036854775808\", 0, false},\n\t}\n\tfor _, c := range cases {\n\t\tgot, err := ParseInt(c.in)\n\t\tif c.ok && (err != nil || got != c.want) {\n\t\t\tt.Errorf(\"ParseInt(%q) = %d, %v; want %d, nil\", c.in, got, err, c.want)\n\t\t}\n\t\tif !c.ok && err == nil {\n\t\t\tt.Errorf(\"ParseInt(%q) = %d, nil; want error\", c.in, got)\n\t\t}\n\t}\n}\n"
+}
